@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Health Prediction System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>HealthAI</h2>
+
+        <nav>
+            <a class="active" href="/">Dashboard</a>
+            <a href="/add-patient">Add Patient</a>
+            <a href="/patients">Patient Records</a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to AI Health Prediction System</p>
+            </div>
+
+            <span class="admin">Admin Panel</span>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="card">
+                <p>Total Patients</p>
+                <h2>{{ total_patients }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Valid Records</p>
+                <h2>{{ valid_records }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Invalid Records</p>
+                <h2>0</h2>
+            </div>
+
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+
+            <h2>Patient Health Management</h2>
+
+            <p>
+                Manage patient records and generate
+                AI-powered health remarks.
+            </p>
+
+            <a href="/add-patient" class="add-btn">
+                + Add New Patient
+            </a>
+
+        </section>
+
+        <!-- Recent Patients -->
+        <section class="welcome-card">
+
+            <h2>Recent Patients</h2>
+
+            <div style="overflow-x:auto; margin-top:20px;">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Glucose</th>
+                            <th>Haemoglobin</th>
+                            <th>Cholesterol</th>
+                            <th>AI Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for patient in recent_patients %}
+                        <tr>
+                            <td>{{ patient.id }}</td>
+                            <td>{{ patient.full_name }}</td>
+                            <td>{{ patient.email }}</td>
+                            <td>{{ patient.glucose }}</td>
+                            <td>{{ patient.haemoglobin }}</td>
+                            <td>{{ patient.cholesterol }}</td>
+                            <td>{{ patient.remarks or 'Not generated' }}</td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="7">No patients added yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p style="margin-top:20px;">
+                <a href="/patients">View All Patients →</a>
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

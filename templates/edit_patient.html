@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Patient | HealthAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>HealthAI</h2>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add-patient">Add Patient</a>
+            <a class="active" href="/patients">Patient Records</a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Edit Patient</h1>
+                <p>Update patient information and blood test results.</p>
+            </div>
+
+            <span class="admin">Admin Panel</span>
+        </header>
+
+        <section class="patient-form-card">
+
+            <div class="form-heading">
+                <div>
+                    <h2>Update Patient Information</h2>
+                    <p>Modify the details below and save your changes.</p>
+                </div>
+
+                <span class="form-icon">✎</span>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <h3 class="form-section-title">
+                    Personal Details
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name <span>*</span></label>
+                        <input
+                            type="text"
+                            name="full_name"
+                            value="{{ patient.full_name }}"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth <span>*</span></label>
+                        <input
+                            type="text"
+                            name="dob"
+                            value="{{ patient.dob }}"
+                            placeholder="DD/MM/YYYY"
+                            pattern="\d{2}/\d{2}/\d{4}"
+                            title="Enter date in DD/MM/YYYY format"
+                            required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Email Address <span>*</span></label>
+                        <input
+                            type="email"
+                            name="email"
+                            value="{{ patient.email }}"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <h3 class="form-section-title">
+                    Blood Test Results
+                </h3>
+
+                <p class="form-description">
+                    Update the patient's blood test measurements.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Glucose <span>*</span></label>
+                        <input
+                            type="number"
+                            step="any"
+                            min="0.01"
+                            name="glucose"
+                            value="{{ patient.glucose }}"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Haemoglobin <span>*</span></label>
+                        <input
+                            type="number"
+                            step="any"
+                            min="0.01"
+                            name="haemoglobin"
+                            value="{{ patient.haemoglobin }}"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cholesterol <span>*</span></label>
+                        <input
+                            type="number"
+                            step="any"
+                            min="0.01"
+                            name="cholesterol"
+                            value="{{ patient.cholesterol }}"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <div class="form-actions">
+
+                    <a href="/patients" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="save-btn">
+                        Update Patient →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
